@@ -3,6 +3,7 @@ import 'package:flutter_application_1/Screens/feature_page.dart';
 import 'package:flutter_application_1/Screens/profile_page.dart';
 import 'package:flutter_application_1/Screens/form_page.dart';
 import 'package:flutter_application_1/pages/api_task_page.dart';
+import 'package:flutter_application_1/Screens/login_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,7 +21,12 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      // Pakai initialRoute + routes, JANGAN pakai home: bersamaan.
+      initialRoute: '/login',
+      routes: {
+        '/login': (context) => const LoginPage(),
+        '/home': (context) => const HomePage(),
+      },
     );
   }
 }
@@ -31,9 +37,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Home'),
-      ),
+      appBar: AppBar(title: const Text('Home')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -44,17 +48,13 @@ class HomePage extends StatelessWidget {
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Gunakan tombol di bawah untuk berpindah halaman.',
-            ),
+            const Text('Gunakan tombol di bawah untuk berpindah halaman.'),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const FeaturePage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const FeaturePage()),
                 );
               },
               child: const Text('Buka Fitur Utama'),
@@ -64,9 +64,7 @@ class HomePage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProfilePage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const ProfilePage()),
                 );
               },
               child: const Text('Buka Profil'),
@@ -76,9 +74,7 @@ class HomePage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const FormPage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const FormPage()),
                 );
               },
               child: const Text('Buka Form'),
@@ -88,12 +84,17 @@ class HomePage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const ApiTaskPage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const ApiTaskPage()),
                 );
               },
               child: const Text('Lihat Data API'),
+            ),
+            const SizedBox(height: 8),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushReplacementNamed(context, '/login');
+              },
+              child: const Text('Logout'),
             ),
           ],
         ),

@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## v1.2 - Security/Login Module
+Tanggal:
+Perubahan:
+- Menambahkan halaman login atau simulasi login.
+- Menambahkan validasi input email/username dan password.
+- Menambahkan feedback login berhasil/gagal.
+- Menambahkan password obscure atau mekanisme penyembunyian password.
+- Menambahkan security checklist sederhana.
+- Menambahkan catatan privasi dasar.
+- Memperbarui README dan catatan penggunaan AI jika digunakan.
+
+Bukti:
+- Screenshot/video halaman login tersedia.
+- Screenshot/video validasi input tersedia.
+- Security checklist tersedia.
+- Catatan privasi dasar tersedia.
+- Commit Git tersedia.
+- Catatan kendala dan solusi tersedia.
+
 ## v1.1 - API/Data Extension
 Tanggal:
 Perubahan:

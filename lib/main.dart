@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'Screens/login_page.dart';
 import 'Screens/home_page.dart';
 
 void main() {
@@ -17,7 +18,12 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      // home: dihapus, diganti initialRoute + routes
+      initialRoute: '/login',
+      routes: {
+        '/login': (context) => const LoginPage(),
+        '/home': (context) => const HomePage(),
+      },
     );
   }
 }
