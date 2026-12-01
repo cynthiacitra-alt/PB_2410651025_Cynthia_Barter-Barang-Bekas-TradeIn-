@@ -1,3 +1,124 @@
+## v1.3 - Feature Enhancement
+Tanggal: [01-desember-2026]
+
+Perubahan:
+- Menambahkan fitur search pada daftar data contoh (halaman Cari Data).
+- Search dapat memfilter data berdasarkan kata kunci, tanpa membedakan huruf besar/kecil.
+- Menambahkan pesan "Data tidak ditemukan" jika hasil pencarian kosong.
+- Menambahkan halaman profil pengguna simulatif (nama dan email dummy).
+- Menambahkan fitur dark mode sederhana dengan saklar Mode Gelap di halaman Home.
+- Menambahkan fitur refresh data pada halaman Data dari API.
+- Menambahkan tombol Cari Data di halaman Home.
+- Memperbarui README dengan cara penggunaan fitur.
+
+Bukti:
+- Screenshot halaman search (hasil ditemukan dan hasil kosong).
+- Screenshot halaman profil pengguna.
+- Screenshot tampilan dark mode dan mode terang.
+- Screenshot atau video refresh data.
+- Video singkat penggunaan fitur.
+- Commit Git terkait fitur v1.3.
+
+### Feature Enhancement v1.3
+
+Fitur yang Ditambahkan:
+Search data pada halaman daftar.
+
+Kategori Fitur:
+Ringan.
+
+Alasan Pemilihan:
+Fitur ini membantu pengguna menemukan data lebih cepat.
+
+Cara Menggunakan:
+1. Buka halaman Home, lalu klik tombol Cari Data.
+2. Ketik kata kunci pada kolom pencarian.
+3. Aplikasi menampilkan data yang sesuai.
+
+Skenario Uji:
+- Input kata kunci yang ada pada data, misalnya "flutter".
+- Input kata kunci yang tidak ada pada data, misalnya "xyz". Muncul pesan "Data tidak ditemukan".
+- Kosongkan input pencarian. Semua data tampil kembali.
+- Input kata kunci dengan huruf besar, misalnya "FLUTTER". Hasilnya tetap sama.
+
+Catatan:
+Fitur diuji pada Flutter Web/Chrome. Search saat ini memfilter 4 data contoh yang ada di dalam kode, belum memfilter data dari API.
+
+### Feature Enhancement v1.3
+
+Fitur yang Ditambahkan:
+Profil pengguna simulatif.
+
+Kategori Fitur:
+Sedang.
+
+Alasan Pemilihan:
+Setelah ada login, aplikasi perlu menampilkan identitas pengguna agar alurnya terasa lengkap. Data yang dipakai cukup data dummy, sehingga tidak menyentuh data pribadi nyata.
+
+Cara Menggunakan:
+1. Login memakai akun dummy, lalu masuk ke halaman Home.
+2. Klik tombol Buka Profil.
+3. Aplikasi menampilkan nama, email, dan catatan bahwa data hanya untuk pembelajaran.
+4. Klik tombol Kembali untuk pulang ke Home.
+
+Skenario Uji:
+- Buka halaman profil. Nama "User Demo" dan email "user@example.com" tampil.
+- Pastikan catatan data dummy ikut tampil.
+- Klik tombol Kembali. Aplikasi kembali ke halaman Home.
+
+Catatan:
+Fitur diuji pada Flutter Web/Chrome. Data profil masih ditulis langsung di kode, belum diambil dari hasil login.
+
+### Feature Enhancement v1.3
+
+Fitur yang Ditambahkan:
+Dark mode sederhana.
+
+Kategori Fitur:
+Ringan.
+
+Alasan Pemilihan:
+Fitur ini membuat tampilan lebih nyaman dibaca saat cahaya sekitar redup, dan pengguna bisa memilih tema sesuai kebutuhan.
+
+Cara Menggunakan:
+1. Buka halaman Home.
+2. Geser saklar Mode Gelap.
+3. Seluruh halaman aplikasi berubah ke tema gelap. Geser lagi untuk kembali ke tema terang.
+
+Skenario Uji:
+- Aktifkan Mode Gelap. Tampilan Home berubah menjadi gelap.
+- Buka halaman lain (Profil, Form, Cari Data). Tema gelap ikut berlaku.
+- Matikan Mode Gelap. Tampilan kembali terang.
+- Logout lalu login lagi tanpa me-refresh halaman. Pilihan tema masih diingat.
+
+Catatan:
+Fitur diuji pada Flutter Web/Chrome. Pilihan tema belum disimpan permanen, jadi kembali ke tema terang setelah halaman di-refresh atau aplikasi dijalankan ulang.
+
+### Feature Enhancement v1.3
+
+Fitur yang Ditambahkan:
+Refresh data pada halaman Data dari API.
+
+Kategori Fitur:
+Sedang.
+
+Alasan Pemilihan:
+Pengguna bisa memperbarui data tanpa harus keluar dan membuka ulang halaman.
+
+Cara Menggunakan:
+1. Buka halaman Home, lalu klik tombol Lihat Data API.
+2. Tarik daftar ke bawah (di HP atau emulator), atau klik ikon refresh di pojok kanan atas (di Chrome).
+3. Indikator refresh muncul, lalu SnackBar "Data berhasil diperbarui" tampil setelah data selesai dimuat.
+
+Skenario Uji:
+- Refresh saat data sedang tampil. Indikator muncul dan SnackBar berhasil tampil.
+- Matikan internet lalu refresh. Muncul pesan "Data gagal dimuat." dan tombol Coba Lagi.
+- Nyalakan internet lalu klik Coba Lagi. Data tampil kembali.
+
+Catatan:
+Fitur diuji pada Flutter Web/Chrome. Di Chrome desktop, tarik ke bawah dengan mouse tidak memicu refresh, jadi dipakai tombol refresh di AppBar. Data dari JSONPlaceholder selalu sama, sehingga daftar tidak kelihatan berubah setelah refresh. Tanda berhasilnya adalah indikator refresh dan SnackBar.
+
+
 # TradeIn
 
 **Nama:** Cynthia Citra Azaria

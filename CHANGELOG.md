@@ -1,7 +1,29 @@
 # CHANGELOG
 
+## v1.3 - Feature Enhancement
+Tanggal: [01-desember-2026]
+
+Perubahan:
+- Menambahkan fitur search pada daftar data contoh (halaman Cari Data).
+- Search dapat memfilter data berdasarkan kata kunci, tanpa membedakan huruf besar/kecil.
+- Menambahkan pesan "Data tidak ditemukan" jika hasil pencarian kosong.
+- Menambahkan halaman profil pengguna simulatif (nama dan email dummy, dengan catatan bahwa data hanya untuk pembelajaran).
+- Menambahkan fitur dark mode sederhana dengan saklar Mode Gelap di halaman Home (ThemeMode).
+- Menambahkan fitur refresh data pada halaman Data dari API (RefreshIndicator dan tombol refresh di AppBar).
+- Menambahkan tombol Cari Data di halaman Home.
+- Memperbarui README dengan cara penggunaan fitur.
+
+Bukti:
+- Screenshot halaman search (hasil ditemukan dan hasil kosong).
+- Screenshot halaman profil pengguna.
+- Screenshot tampilan dark mode dan mode terang.
+- Screenshot atau video refresh data (indikator refresh dan SnackBar "Data berhasil diperbarui").
+- Video singkat penggunaan fitur.
+- Commit Git terkait fitur v1.3.
+
+
 ## v1.2 - Security/Login Module
-Tanggal:
+Tanggal: 01-desember-2026
 Perubahan:
 - Menambahkan halaman login atau simulasi login.
 - Menambahkan validasi input email/username dan password.
@@ -20,7 +42,7 @@ Bukti:
 - Catatan kendala dan solusi tersedia.
 
 ## v1.1 - API/Data Extension
-Tanggal:
+Tanggal:26-november-2026
 Perubahan:
 - Menambahkan sumber data REST API/mock API/local JSON.
 - Membuat model data berdasarkan struktur JSON.

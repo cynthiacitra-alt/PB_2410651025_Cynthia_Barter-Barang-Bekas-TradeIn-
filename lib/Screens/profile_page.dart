@@ -1,86 +1,43 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Navigation v0.1',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
-      ),
-      home: const ProfilePage(),
-    );
-  }
-}
-
-class ProfilePage extends StatefulWidget {
+class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
-  State<ProfilePage> createState() => _ProfilePageState();
-}
-
-class _ProfilePageState extends State<ProfilePage> {
-  final TextEditingController nameController = TextEditingController();
-
-  @override
-  void dispose() {
-    nameController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    const String userName = 'User Demo';
+    const String userEmail = 'user@example.com';
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil')),
+      appBar: AppBar(
+        title: const Text('Profil Pengguna'),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Profil Aplikasi',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            const CircleAvatar(
+              radius: 36,
+              child: Icon(Icons.person, size: 40),
             ),
-            const SizedBox(height: 12),
-            const Text('Tuliskan nama Anda pada kolom berikut.'),
-            const SizedBox(height: 12),
-            TextField(
-              controller: nameController,
-              decoration: const InputDecoration(
-                labelText: 'Nama',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () {
-                final name = nameController.text;
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      name.isEmpty ? 'Nama belum diisi' : 'Halo, $name',
-                    ),
-                  ),
-                );
-              },
-              child: const Text('Tampilkan Pesan'),
-            ),
+            const SizedBox(height: 16),
+            Text('Nama: $userName'),
             const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('Kembali'),
+            Text('Email: $userEmail'),
+            const SizedBox(height: 16),
+            const Text(
+              'Catatan: Data ini adalah data dummy untuk pembelajaran.',
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text('Kembali'),
+              ),
             ),
           ],
         ),
